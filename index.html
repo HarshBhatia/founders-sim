@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Founders — A turn-based startup simulation game. Build your company from seed funding to a successful exit.">
+  <title>Founders — Startup Simulation</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+<body>
+
+  <!-- ==================== LOGIN ==================== -->
+  <div id="screen-login" class="screen active">
+    <div class="login-bg"></div>
+    <div class="login-grid"></div>
+    <div class="login-container">
+      <div class="login-logo">Simulation</div>
+      <h1 class="login-title">Founders</h1>
+      <p class="login-sub">Build a startup from $1M in seed funding to a billion-dollar exit. 40 quarters. Every decision counts.</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@startup.com" value="founder@founders.io">
+        </div>
+        <div class="input-group">
+          <label for="login-pass">Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" value="password123">
+        </div>
+        <button type="submit" class="btn btn-primary" id="btn-login">Start Simulation →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== ONBOARDING ==================== -->
+  <div id="screen-onboarding" class="screen">
+    <div class="login-bg"></div>
+    <div class="onboarding-container">
+
+      <div class="onboard-step active">
+        <div class="onboard-icon purple">🏗️</div>
+        <h2 class="onboard-title">The Beginning</h2>
+        <p class="onboard-text">You've just secured <strong>$1,000,000</strong> in seed funding. Your team: 4 engineers and 2 sales reps. Your product quality sits at 50 out of 100. Two competitors are already in the market. The clock starts now.</p>
+      </div>
+
+      <div class="onboard-step">
+        <div class="onboard-icon green">📊</div>
+        <h2 class="onboard-title">Quarterly Decisions</h2>
+        <p class="onboard-text">Every quarter, you'll set your <strong>unit price</strong>, decide on <strong>new hires</strong> for engineering and sales, and choose a <strong>salary level</strong> relative to industry average. Each choice shapes your trajectory.</p>
+      </div>
+
+      <div class="onboard-step">
+        <div class="onboard-icon amber">🏆</div>
+        <h2 class="onboard-title">The Goal</h2>
+        <p class="onboard-text">Survive <strong>10 years</strong> (40 quarters) and exit with cash in the bank. If your cash hits zero, it's game over. Your final score is your cumulative profit. Build wisely, grow strategically, and beat the market.</p>
+      </div>
+
+      <div class="onboard-dots">
+        <span class="active"></span><span></span><span></span>
+      </div>
+      <div class="onboard-actions">
+        <button class="btn btn-ghost" onclick="prevOnboard()" id="btn-onboard-back">← Back</button>
+        <button class="btn btn-primary" onclick="nextOnboard()" id="btn-onboard-next" style="width:auto;">Continue →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD ==================== -->
+  <div id="screen-dashboard" class="screen">
+    <div class="topbar">
+      <div class="topbar-brand">Founders</div>
+      <div class="topbar-quarter" id="topbar-quarter">Q1 · Year 1</div>
+      <div class="topbar-cash" id="topbar-cash">$1,000,000</div>
+    </div>
+
+    <div class="dash-content">
+      <div class="section-label">Key Metrics</div>
+      <div class="kpi-grid">
+        <div class="kpi-card" id="kpi-cash">
+          <div class="kpi-label">Cash on Hand</div>
+          <div class="kpi-value positive">$1.0M</div>
+          <div class="kpi-change"></div>
+          <div class="kpi-sparkline"><canvas id="spark-cash"></canvas></div>
+        </div>
+        <div class="kpi-card" id="kpi-revenue">
+          <div class="kpi-label">Revenue</div>
+          <div class="kpi-value neutral">$0</div>
+          <div class="kpi-change"></div>
+          <div class="kpi-sparkline"><canvas id="spark-revenue"></canvas></div>
+        </div>
+        <div class="kpi-card" id="kpi-income">
+          <div class="kpi-label">Net Income</div>
+          <div class="kpi-value neutral">$0</div>
+          <div class="kpi-change"></div>
+          <div class="kpi-sparkline"><canvas id="spark-income"></canvas></div>
+        </div>
+        <div class="kpi-card" id="kpi-quality">
+          <div class="kpi-label">Product Quality</div>
+          <div class="kpi-value neutral">50</div>
+          <div class="kpi-change"></div>
+          <div class="kpi-sparkline"><canvas id="spark-quality"></canvas></div>
+        </div>
+        <div class="kpi-card" id="kpi-headcount">
+          <div class="kpi-label">Headcount</div>
+          <div class="kpi-value neutral">6</div>
+        </div>
+      </div>
+
+      <div class="section-label">Performance History</div>
+      <div class="chart-section">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Revenue vs Costs</div>
+            <div class="chart-legend">
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:rgba(124,108,240,0.6)"></div>Revenue</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:rgba(248,113,113,0.4)"></div>Costs</div>
+              <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#34d399"></div>Cash</div>
+            </div>
+          </div>
+          <div class="chart-area"><canvas id="main-chart"></canvas></div>
+        </div>
+
+        <div class="office-card">
+          <div class="office-header">
+            <div class="office-title">Your Team</div>
+            <div class="office-count" id="office-headcount">6 people</div>
+          </div>
+          <div class="office-grid">
+            <div class="office-section eng">
+              <h4>Engineers</h4>
+              <div class="office-people" id="office-eng"></div>
+            </div>
+            <div class="office-section sales">
+              <h4>Sales</h4>
+              <div class="office-people" id="office-sales"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-actions">
+        <button class="btn-decide" onclick="openDecisions()" id="btn-make-decisions">Make Quarterly Decisions →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DECISIONS ==================== -->
+  <div id="screen-decisions" class="screen">
+    <div class="decisions-panel">
+      <div class="decisions-title">Quarterly Decisions</div>
+      <div class="decisions-sub">Set your strategy for the upcoming quarter. Review projections before committing.</div>
+
+      <div class="decision-group">
+        <div class="decision-group-title">💰 Unit Price</div>
+        <div class="decision-group-desc">Higher prices mean more revenue per sale but reduce demand. Sweet spot is around $250.</div>
+        <div class="slider-row">
+          <label>Price per unit</label>
+          <input type="range" id="price-slider" min="50" max="500" step="10" value="250" oninput="onPriceChange(this.value)">
+          <span class="slider-value" id="price-val">$250</span>
+        </div>
+      </div>
+
+      <div class="decision-group">
+        <div class="decision-group-title">👥 New Hires</div>
+        <div class="decision-group-desc">Engineers improve product quality. Sales reps drive revenue. Each hire costs $15K to onboard.</div>
+        <div class="hire-control">
+          <label>Engineers</label>
+          <div class="hire-btns">
+            <button onclick="hireLess('eng')" id="btn-less-eng">−</button>
+            <span id="hire-eng-val">0</span>
+            <button onclick="hireMore('eng')" id="btn-more-eng">+</button>
+          </div>
+        </div>
+        <div class="hire-control">
+          <label>Sales Reps</label>
+          <div class="hire-btns">
+            <button onclick="hireLess('sales')" id="btn-less-sales">−</button>
+            <span id="hire-sales-val">0</span>
+            <button onclick="hireMore('sales')" id="btn-more-sales">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="decision-group">
+        <div class="decision-group-title">💼 Salary Level</div>
+        <div class="decision-group-desc">Higher salaries boost team productivity (up to 130% at 200%). Below 80% tanks morale significantly.</div>
+        <div class="slider-row">
+          <label>% of industry avg</label>
+          <input type="range" id="salary-slider" min="60" max="200" step="5" value="100" oninput="onSalaryChange(this.value)">
+          <span class="slider-value" id="salary-val">100%</span>
+        </div>
+      </div>
+
+      <div class="projection">
+        <div class="projection-title">📈 Projected Outcome</div>
+        <div class="projection-grid">
+          <div class="proj-item"><span class="proj-label">Revenue</span><span class="proj-val" id="proj-revenue">—</span></div>
+          <div class="proj-item"><span class="proj-label">Costs</span><span class="proj-val" id="proj-costs">—</span></div>
+          <div class="proj-item"><span class="proj-label">Net Income</span><span class="proj-val" id="proj-net">—</span></div>
+          <div class="proj-item"><span class="proj-label">Cash After</span><span class="proj-val" id="proj-cash">—</span></div>
+          <div class="proj-item"><span class="proj-label">Quality</span><span class="proj-val" id="proj-quality">—</span></div>
+          <div class="proj-item"><span class="proj-label">Headcount</span><span class="proj-val" id="proj-headcount">—</span></div>
+        </div>
+      </div>
+
+      <div class="decisions-actions">
+        <button class="btn btn-ghost" onclick="cancelDecisions()" id="btn-cancel-decisions">← Cancel</button>
+        <button class="btn btn-success" onclick="advanceQuarter()" id="btn-advance-quarter">Advance Quarter ⏩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WIN ==================== -->
+  <div id="screen-win" class="screen">
+    <div class="win-bg"></div>
+    <div id="confetti-container" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+    <div class="end-container">
+      <div class="end-icon">🏆</div>
+      <h2 class="end-title" style="color:var(--success)">Successful Exit!</h2>
+      <p class="end-sub">You survived 10 years and built a profitable company. The board is thrilled, investors are celebrating, and your team is proud.</p>
+      <div style="font-size:14px;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-weight:600;">Final Score</div>
+      <div style="font-size:48px;font-weight:800;font-family:var(--font-mono);color:var(--success);margin-bottom:28px;" id="win-score">$0</div>
+      <div class="end-stats">
+        <div class="end-stat"><div class="end-stat-label">Final Cash</div><div class="end-stat-value" id="win-cash">—</div></div>
+        <div class="end-stat"><div class="end-stat-label">Peak Headcount</div><div class="end-stat-value" id="win-peak-hc">—</div></div>
+        <div class="end-stat"><div class="end-stat-label">Peak Revenue</div><div class="end-stat-value" id="win-peak-rev">—</div></div>
+        <div class="end-stat"><div class="end-stat-label">Final Quality</div><div class="end-stat-value" id="win-quality">—</div></div>
+        <div class="end-stat" style="grid-column:1/-1"><div class="end-stat-label">Quarters Played</div><div class="end-stat-value" id="win-quarters">—</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="playAgain()" id="btn-play-again-win" style="width:auto;padding:14px 40px;">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ==================== LOSE ==================== -->
+  <div id="screen-lose" class="screen">
+    <div class="lose-bg"></div>
+    <div class="end-container">
+      <div class="end-icon">💸</div>
+      <h2 class="end-title" style="color:var(--danger)">Bankruptcy</h2>
+      <p class="end-sub">Your startup ran out of cash. The lights are off, the office is empty, and the dream is over. But every founder learns from failure.</p>
+      <div class="end-stats">
+        <div class="end-stat"><div class="end-stat-label">Quarters Survived</div><div class="end-stat-value" id="lose-quarters">—</div></div>
+        <div class="end-stat"><div class="end-stat-label">Peak Revenue</div><div class="end-stat-value" id="lose-peak-rev">—</div></div>
+        <div class="end-stat"><div class="end-stat-label">Peak Headcount</div><div class="end-stat-value" id="lose-peak-hc">—</div></div>
+        <div class="end-stat"><div class="end-stat-label">Final Quality</div><div class="end-stat-value" id="lose-quality">—</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="playAgain()" id="btn-play-again-lose" style="width:auto;padding:14px 40px;">Try Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
